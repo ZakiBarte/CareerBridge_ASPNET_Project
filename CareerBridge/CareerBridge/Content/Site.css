@@ -1,0 +1,75 @@
+﻿/* ===== CareerBridge - site styles (on top of Bootstrap 5) ===== */
+:root {
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-link-color: #0f766e;
+  --bs-link-hover-color: #0b5d57;
+  --sq-dark: #0b3b38;
+  --sq-accent: #f59e0b;
+}
+body { background: #f5f7f9; color: #1f2933; }
+.btn-primary {
+  --bs-btn-bg: #0f766e; --bs-btn-border-color: #0f766e;
+  --bs-btn-hover-bg: #0b5d57; --bs-btn-hover-border-color: #0b5d57;
+  --bs-btn-active-bg: #0a4f4a; --bs-btn-active-border-color: #0a4f4a;
+  --bs-btn-disabled-bg: #0f766e; --bs-btn-disabled-border-color: #0f766e;
+}
+.btn-outline-primary {
+  --bs-btn-color: #0f766e; --bs-btn-border-color: #0f766e;
+  --bs-btn-hover-bg: #0f766e; --bs-btn-hover-border-color: #0f766e;
+  --bs-btn-active-bg: #0b5d57; --bs-btn-active-border-color: #0b5d57;
+}
+.bg-primary { background-color: #0f766e !important; }
+.text-primary { color: #0f766e !important; }
+.nav-pills { --bs-nav-pills-link-active-bg: #0f766e; }
+
+/* navbar */
+.sq-navbar { background: #fff; border-bottom: 1px solid #e3e8ee; }
+.sq-navbar .navbar-brand { font-weight: 800; font-size: 1.45rem; color: var(--sq-dark); display: flex; align-items: center; gap: .55rem; letter-spacing: -.3px; }
+.sq-navbar .navbar-brand img { height: 36px; width: 36px; }
+.sq-navbar .nav-link { color: #3e4c59; font-weight: 500; }
+.sq-navbar .nav-link:hover, .sq-navbar .nav-link.active { color: #0f766e; }
+.sq-navbar .dropdown-item.active, .sq-navbar .dropdown-item:active { background: #0f766e; }
+
+/* hero + page head */
+.hero { background: linear-gradient(135deg, #0b3b38 0%, #0f766e 100%); color: #fff; padding: 4.5rem 0 5rem; }
+.hero h1 { font-weight: 800; letter-spacing: -.5px; }
+.hero .lead { color: #d5ece9; }
+.search-box { background: #fff; border-radius: 14px; padding: 1rem; box-shadow: 0 14px 34px rgba(0,0,0,.22); }
+.page-head { background: linear-gradient(135deg, #0b3b38 0%, #0f766e 100%); color: #fff; padding: 2rem 0; }
+.page-head h1 { font-size: 1.8rem; font-weight: 700; margin: 0; }
+.page-head p { margin: .25rem 0 0; color: #cfe8e5; }
+
+/* cards */
+.sq-card { background: #fff; border: 1px solid #e3e8ee; border-radius: 14px; }
+.job-card { transition: box-shadow .15s ease, transform .15s ease; }
+.job-card:hover { box-shadow: 0 10px 24px rgba(15, 40, 60, .1); transform: translateY(-2px); }
+.co-logo { width: 52px; height: 52px; border-radius: 12px; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; letter-spacing: .5px; }
+.co-logo.lg { width: 72px; height: 72px; font-size: 1.4rem; border-radius: 16px; }
+.salary { color: #0f766e; font-weight: 700; }
+.stat-card { border-left: 4px solid #0f766e; }
+.stat-card .num { font-size: 1.9rem; font-weight: 800; color: #0b3b38; line-height: 1.1; }
+.cat-tile { display: block; text-decoration: none; color: inherit; padding: 1.1rem; text-align: center; }
+.cat-tile .ico { font-size: 1.9rem; }
+.step-num { width: 44px; height: 44px; border-radius: 50%; background: #0f766e; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto .75rem; }
+.table > :not(caption) > * > * { padding: .75rem .8rem; }
+.table thead th { background: #eef3f6; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .3px; color: #52606d; white-space: nowrap; }
+.form-label { font-weight: 600; font-size: .92rem; }
+.auth-card { max-width: 480px; }
+.footer { background: #0b2f2d; color: #b9cfcd; }
+.footer a { color: #d5ece9; text-decoration: none; }
+.footer a:hover { color: #fff; text-decoration: underline; }
+
+/* ===== GridView / ASP.NET helpers ===== */
+.gv-head, .gv-head th { background: #eef3f6; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .3px; color: #52606d; white-space: nowrap; text-align: left; }
+.table > tbody > tr > td { vertical-align: middle; }
+.job-grid { width: 100%; border-collapse: separate !important; border-spacing: 0 14px; }
+.job-grid td { padding: 0; border: 0; }
+.job-grid tr:first-child td { padding-top: 0; }
+.gv-pager td { text-align: center; padding-top: .5rem; }
+.gv-pager table { margin: 0 auto; border-spacing: 4px; border-collapse: separate; }
+.gv-pager td td { padding: 0; }
+.gv-pager a, .gv-pager span { display: inline-block; min-width: 38px; padding: .4rem .75rem; border: 1px solid #dee2e6; border-radius: 8px; background: #fff; text-decoration: none; text-align: center; }
+.gv-pager span { background: #0f766e; border-color: #0f766e; color: #fff; }
+.field-error { color: #dc3545; font-size: .85rem; }
+.co-logo.generic { background: #0f766e; font-size: 1.4rem; }

@@ -1,0 +1,115 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="CareerBridge.Site" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CareerBridge</title>
+  <link rel="icon" href="Images/logo.svg" type="image/svg+xml" />
+  <link href="Content/bootstrap.min.css" rel="stylesheet" />
+  <link href="Content/Site.css" rel="stylesheet" />
+  <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+  </asp:ContentPlaceHolder>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<form id="form1" runat="server" class="d-flex flex-column flex-grow-1">
+
+<nav class="navbar navbar-expand-lg sq-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="Default.aspx"><img src="Images/logo.svg" alt="" />CareerBridge</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <!--
+        MENU BY ROLE: show only the PlaceHolders that the logged-in role may use
+        (phSeekerMenu, phEmployerMenu, phAdminMenu). In the designer all are visible so you can browse every page.
+      -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><asp:HyperLink ID="hlHome" runat="server" NavigateUrl="~/Default.aspx" CssClass="nav-link">Home</asp:HyperLink></li>
+        <li class="nav-item"><asp:HyperLink ID="hlJobs" runat="server" NavigateUrl="~/Jobs.aspx" CssClass="nav-link">Find Jobs</asp:HyperLink></li>
+        <asp:PlaceHolder ID="phSeekerMenu" runat="server">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Job Seeker</a>
+            <ul class="dropdown-menu">
+              <li><asp:HyperLink ID="hlDashboard" runat="server" NavigateUrl="~/Dashboard.aspx" CssClass="dropdown-item">Dashboard</asp:HyperLink></li>
+              <li><asp:HyperLink ID="hlMyProfile" runat="server" NavigateUrl="~/MyProfile.aspx" CssClass="dropdown-item">My Profile</asp:HyperLink></li>
+              <li><asp:HyperLink ID="hlMyApplications" runat="server" NavigateUrl="~/MyApplications.aspx" CssClass="dropdown-item">My Applications</asp:HyperLink></li>
+              <li><asp:HyperLink ID="hlSavedJobs" runat="server" NavigateUrl="~/SavedJobs.aspx" CssClass="dropdown-item">Saved Jobs</asp:HyperLink></li>
+            </ul>
+          </li>
+        </asp:PlaceHolder>
+        <asp:PlaceHolder ID="phEmployerMenu" runat="server">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Employer</a>
+            <ul class="dropdown-menu">
+              <li><asp:HyperLink ID="hlPostJob" runat="server" NavigateUrl="~/PostJob.aspx" CssClass="dropdown-item">Post a Job</asp:HyperLink></li>
+              <li><asp:HyperLink ID="hlManageJobs" runat="server" NavigateUrl="~/ManageJobs.aspx" CssClass="dropdown-item">Manage Jobs</asp:HyperLink></li>
+              <li><asp:HyperLink ID="hlApplicants" runat="server" NavigateUrl="~/Applicants.aspx" CssClass="dropdown-item">Applicants</asp:HyperLink></li>
+            </ul>
+          </li>
+        </asp:PlaceHolder>
+        <asp:PlaceHolder ID="phAdminMenu" runat="server">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+            <ul class="dropdown-menu">
+              <li><asp:HyperLink ID="hlEmployers" runat="server" NavigateUrl="~/Employers.aspx" CssClass="dropdown-item">Employers</asp:HyperLink></li>
+              <li><asp:HyperLink ID="hlUsers" runat="server" NavigateUrl="~/Users.aspx" CssClass="dropdown-item">Users</asp:HyperLink></li>
+              <li><asp:HyperLink ID="hlCategories" runat="server" NavigateUrl="~/Categories.aspx" CssClass="dropdown-item">Categories</asp:HyperLink></li>
+              <li><asp:HyperLink ID="hlReports" runat="server" NavigateUrl="~/Reports.aspx" CssClass="dropdown-item">Reports</asp:HyperLink></li>
+            </ul>
+          </li>
+        </asp:PlaceHolder>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <asp:PlaceHolder ID="phGuest" runat="server">
+          <asp:HyperLink ID="hlLogin" runat="server" NavigateUrl="~/Login.aspx" CssClass="btn btn-outline-primary">Login</asp:HyperLink>
+          <asp:HyperLink ID="hlRegister" runat="server" NavigateUrl="~/Register.aspx" CssClass="btn btn-primary">Register</asp:HyperLink>
+        </asp:PlaceHolder>
+        <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
+          <span class="navbar-text me-2">Hello, <asp:Label ID="lblUserName" runat="server" CssClass="fw-semibold"></asp:Label></span>
+          <asp:LinkButton ID="lbtnLogout" runat="server" CssClass="btn btn-outline-danger" CausesValidation="False" OnClick="lbtnLogout_Click">Logout</asp:LinkButton>
+        </asp:PlaceHolder>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<asp:ContentPlaceHolder ID="MainContent" runat="server">
+</asp:ContentPlaceHolder>
+
+<footer class="footer mt-auto pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="d-flex align-items-center gap-2 mb-2"><img src="Images/logo.svg" alt="" width="32" height="32" /><span class="fs-5 fw-bold text-white">CareerBridge</span></div>
+        <p class="small mb-0">Connecting talent with opportunity. An online job portal that connects employers and job seekers in one place.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6 class="text-white">Job seekers</h6>
+        <ul class="list-unstyled small mb-0">
+          <li><a href="Jobs.aspx">Find jobs</a></li>
+          <li><a href="Register.aspx">Create an account</a></li>
+          <li><a href="MyApplications.aspx">My applications</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4">
+        <h6 class="text-white">Employers</h6>
+        <ul class="list-unstyled small mb-0">
+          <li><a href="PostJob.aspx">Post a job</a></li>
+          <li><a href="ManageJobs.aspx">Manage jobs</a></li>
+          <li><a href="Applicants.aspx">View applicants</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4" />
+    <div class="small text-center">&copy; <asp:Label ID="lblYear" runat="server"></asp:Label> CareerBridge &middot; Online Job Portal Management System</div>
+  </div>
+</footer>
+
+</form>
+<script src="Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>
